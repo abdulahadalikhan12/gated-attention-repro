@@ -1,0 +1,4 @@
+base: ../base.yaml
+name: bos_g1_elementwise
+data: {bos: true}
+model: {gate_pos: sdpa, gate_gran: elementwise}

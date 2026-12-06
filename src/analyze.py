@@ -17,9 +17,9 @@ import numpy as np
 import torch
 
 from .model import GPT, ModelConfig
-from .train import evaluate, load_tokens
+from .train import evaluate, load_tokens, with_bos
 
-MAIN = ["baseline_s0", "g1_elementwise_s0", "g1_headwise_s0"]
+MAIN = ["baseline_s0", "g1_elementwise_s0", "g1_headwise_s0", "bos_baseline_s0", "bos_g1_elementwise_s0"]
 PROMPTS = [" = Valkyria Chronicles III = \n", " The town was founded in", " In 1914 , the"]
 
 
@@ -42,6 +42,9 @@ def analyze_run(run_dir, data_dir, n_windows=64, force=False):
     # windows spread evenly over the validation split (deterministic)
     starts = np.linspace(0, len(val) - T - 1, n_windows).astype(int)
     x = torch.from_numpy(np.stack([val[s:s + T] for s in starts]).astype(np.int64))
+    bos = cfg["data"].get("bos", False)
+    if bos:
+        x, _ = with_bos(x, x)
     first, maxact, gates = [], [], []
     for b in range(0, n_windows, 16):
         _, _, st = model(x[b:b + 16], return_stats=True)
@@ -57,7 +60,7 @@ def analyze_run(run_dir, data_dir, n_windows=64, force=False):
         res["gate_mean"] = g.mean().item()
         res["gate_frac_below_0.1"] = (g < 0.1).float().mean().item()
         res["gate_hist"] = np.histogram(g.numpy(), bins=20, range=(0, 1))[0].tolist()
-    res["len_loss"] = {str(L): evaluate(model, val, L, batch_size=8, max_tokens=65536) for L in (256, 512, 1024)}
+    res["len_loss"] = {str(L): evaluate(model, val, L, batch_size=8, max_tokens=65536, bos=bos) for L in (256, 512, 1024)}
     json.dump(res, open(out_path, "w"), indent=2)
     return res
 
@@ -67,6 +70,8 @@ def attention_maps(run_dir, data_dir, layers=(1, 3, 5), T=64):
     cfg, model = load_run(run_dir)
     val = load_tokens(data_dir, "valid")
     x = torch.from_numpy(val[1000:1000 + T].astype(np.int64))[None]
+    if cfg["data"].get("bos", False):
+        x, _ = with_bos(x, x)
     _, _, st = model(x, return_stats=True)
     maps = {str(l): st["attn"][l][0].mean(0).numpy().tolist() for l in layers}  # mean over heads
     json.dump(maps, open(os.path.join(run_dir, "attn_maps.json"), "w"))

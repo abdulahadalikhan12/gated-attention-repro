@@ -1,0 +1,4 @@
+base: ../base.yaml
+name: bos_noqknorm_g1_elementwise
+data: {bos: true}
+model: {qk_norm: false, gate_pos: sdpa, gate_gran: elementwise}

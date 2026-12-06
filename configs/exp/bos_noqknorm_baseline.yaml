@@ -1,0 +1,5 @@
+base: ../base.yaml
+name: bos_noqknorm_baseline
+# BOS + no QK-norm: QK-norm caps attention logits, which may suppress sinks
+data: {bos: true}
+model: {qk_norm: false}

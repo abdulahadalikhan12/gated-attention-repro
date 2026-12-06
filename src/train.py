@@ -28,17 +28,27 @@ def load_tokens(data_dir, split):
     return np.fromfile(os.path.join(data_dir, f"{split}.bin"), dtype=np.uint16)
 
 
-def get_batch(data, step, batch_size, seq_len, data_seed):
+BOS_ID = 0  # <|endoftext|>
+
+
+def with_bos(x, y):
+    """Prepend a BOS token: x' = [BOS, t0..t_{T-2}], y' = [t0..t_{T-1}] (same length T)."""
+    bos = torch.full_like(x[:, :1], BOS_ID)
+    return torch.cat([bos, x[:, :-1]], 1), torch.cat([x[:, :1], y[:, :-1]], 1)
+
+
+def get_batch(data, step, batch_size, seq_len, data_seed, bos=False):
     """Deterministic batch for (data_seed, step): identical across model variants and resume-safe."""
     rng = np.random.default_rng([data_seed, step])
     ix = rng.integers(0, len(data) - seq_len - 1, size=batch_size)
     x = np.stack([data[i:i + seq_len] for i in ix]).astype(np.int64)
     y = np.stack([data[i + 1:i + 1 + seq_len] for i in ix]).astype(np.int64)
-    return torch.from_numpy(x), torch.from_numpy(y)
+    x, y = torch.from_numpy(x), torch.from_numpy(y)
+    return with_bos(x, y) if bos else (x, y)
 
 
 @torch.no_grad()
-def evaluate(model, data, seq_len, batch_size=32, max_tokens=None):
+def evaluate(model, data, seq_len, batch_size=32, max_tokens=None, bos=False):
     """Mean next-token loss over non-overlapping windows of the split."""
     model.eval()
     n = (len(data) - 1) // seq_len
@@ -49,6 +59,8 @@ def evaluate(model, data, seq_len, batch_size=32, max_tokens=None):
         idx = range(b, min(n, b + batch_size))
         x = torch.from_numpy(np.stack([data[i * seq_len:(i + 1) * seq_len] for i in idx]).astype(np.int64))
         y = torch.from_numpy(np.stack([data[i * seq_len + 1:(i + 1) * seq_len + 1] for i in idx]).astype(np.int64))
+        if bos:
+            x, y = with_bos(x, y)
         _, loss = model(x, y)
         tot += loss.item() * len(idx)
         cnt += len(idx)
@@ -120,6 +132,7 @@ def train(cfg, seed, out_root, time_budget_s=None):
     train_data, val_data = load_tokens(data_dir, "train"), load_tokens(data_dir, "valid")
     bs, T = t["batch_size"], mcfg.seq_len
     data_seed = cfg["data"].get("data_seed", 1234) + seed
+    bos = cfg["data"].get("bos", False)
     t0, last_save = time.time(), time.time()
     logf = open(metrics_path, "a")
     model.train()
@@ -127,7 +140,7 @@ def train(cfg, seed, out_root, time_budget_s=None):
         lr = lr_at(step, cfg)
         for g in opt.param_groups:
             g["lr"] = lr
-        x, y = get_batch(train_data, step, bs, T, data_seed)
+        x, y = get_batch(train_data, step, bs, T, data_seed, bos)
         _, loss = model(x, y)
         opt.zero_grad(set_to_none=True)
         loss.backward()
@@ -139,7 +152,7 @@ def train(cfg, seed, out_root, time_budget_s=None):
         if not math.isfinite(lv) or lv > t.get("diverge_loss", 12.0) and step > t["warmup_steps"]:
             diverged = True
         if step % t["eval_interval"] == 0 or step == t["max_steps"] or diverged:
-            rec["val_loss"] = evaluate(model, val_data, T, max_tokens=t.get("eval_tokens")) if not diverged else float("nan")
+            rec["val_loss"] = evaluate(model, val_data, T, max_tokens=t.get("eval_tokens"), bos=bos) if not diverged else float("nan")
             rec["elapsed"] = time.time() - t0
             print(f"[{name}] step {step} loss {lv:.4f} val {rec['val_loss']:.4f} lr {lr:.2e} ({rec['elapsed']:.0f}s)", flush=True)
         logf.write(json.dumps(rec) + "\n")
@@ -158,8 +171,8 @@ def train(cfg, seed, out_root, time_budget_s=None):
     logf.close()
     final = {"name": name, "seed": seed, "steps": step, "diverged": diverged}
     if not diverged:
-        final["val_loss"] = evaluate(model, val_data, T)
-        final["test_loss"] = evaluate(model, load_tokens(data_dir, "test"), T)
+        final["val_loss"] = evaluate(model, val_data, T, bos=bos)
+        final["test_loss"] = evaluate(model, load_tokens(data_dir, "test"), T, bos=bos)
         final["val_ppl"], final["test_ppl"] = math.exp(final["val_loss"]), math.exp(final["test_loss"])
         torch.save(model.state_dict(), os.path.join(run_dir, "model.pt"))
     if os.path.exists(ckpt_path):

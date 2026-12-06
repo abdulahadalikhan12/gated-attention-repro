@@ -16,6 +16,14 @@
   seed: 2
 - config: configs/exp/g1_headwise.yaml
   seed: 2
+- config: configs/exp/bos_baseline.yaml
+  seed: 0
+- config: configs/exp/bos_g1_elementwise.yaml
+  seed: 0
+- config: configs/exp/bos_noqknorm_baseline.yaml
+  seed: 0
+- config: configs/exp/bos_noqknorm_g1_elementwise.yaml
+  seed: 0
 - config: configs/exp/baseline.yaml
   seed: 0
   set:
