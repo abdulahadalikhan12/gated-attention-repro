@@ -45,15 +45,18 @@ def analyze_run(run_dir, data_dir, n_windows=64, force=False):
     bos = cfg["data"].get("bos", False)
     if bos:
         x, _ = with_bos(x, x)
-    first, maxact, gates = [], [], []
+    first, first_head, maxact, gates = [], [], [], []
     for b in range(0, n_windows, 16):
         _, _, st = model(x[b:b + 16], return_stats=True)
         first.append([a[:, :, 1:, 0].mean().item() for a in st["attn"]])
+        first_head.append([a[:, :, 1:, 0].mean((0, 2)).tolist() for a in st["attn"]])  # per layer, per head
         maxact.append([h.abs().max().item() for h in st["hidden"]])
         if model.cfg.gate_pos != "none" and model.cfg.gate_act == "sigmoid":
             gates.append(torch.cat([blk.attn.last_gate.flatten() for blk in model.blocks]))
     res = {"name": os.path.basename(run_dir),
            "first_token_attn": np.mean(first, 0).tolist(),
+           "first_token_attn_per_head": np.mean(first_head, 0).tolist(),
+           "first_token_attn_max_head": np.mean(first_head, 0).max(-1).tolist(),
            "max_act": np.max(maxact, 0).tolist()}
     if gates:
         g = torch.cat(gates)
@@ -103,7 +106,7 @@ def main():
         if not os.path.exists(os.path.join(d, "model.pt")):
             continue
         r = analyze_run(d, a.data, force=a.force)
-        print(f"{r['name']:32s} sink(avg) {np.mean(r['first_token_attn']):.3f}  maxact {max(r['max_act']):.1f}"
+        print(f"{r['name']:32s} sink(avg) {np.mean(r['first_token_attn']):.3f}  sink(top head) {max(r['first_token_attn_max_head']):.3f}  maxact {max(r['max_act']):.1f}"
               + (f"  gate_mean {r['gate_mean']:.3f}" if "gate_mean" in r else ""))
         if os.path.basename(d) in MAIN:
             attention_maps(d, a.data)
