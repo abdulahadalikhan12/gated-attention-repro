@@ -1,0 +1,14 @@
+[light_g1_elementwise_s0] params (non-emb) 857,472  total 1,906,048
+[light_g1_elementwise_s0] step 100 loss 6.1391 val 5.7951 lr 2.00e-03 (42s)
+[light_g1_elementwise_s0] step 200 loss 5.7064 val 5.3108 lr 1.96e-03 (86s)
+[light_g1_elementwise_s0] step 300 loss 5.3174 val 5.0985 lr 1.84e-03 (128s)
+[light_g1_elementwise_s0] step 400 loss 5.2799 val 4.9131 lr 1.66e-03 (171s)
+[light_g1_elementwise_s0] step 500 loss 4.9411 val 4.7691 lr 1.42e-03 (220s)
+[light_g1_elementwise_s0] step 600 loss 4.9567 val 4.6726 lr 1.15e-03 (267s)
+[light_g1_elementwise_s0] step 700 loss 4.8850 val 4.5906 lr 8.72e-04 (310s)
+[light_g1_elementwise_s0] step 800 loss 4.9113 val 4.5224 lr 6.01e-04 (356s)
+[light_g1_elementwise_s0] step 900 loss 4.8354 val 4.4697 lr 3.64e-04 (405s)
+[light_g1_elementwise_s0] step 1000 loss 4.6477 val 4.4270 lr 1.79e-04 (449s)
+[light_g1_elementwise_s0] step 1100 loss 4.6217 val 4.3977 lr 6.09e-05 (493s)
+[light_g1_elementwise_s0] step 1200 loss 4.7555 val 4.3926 lr 2.00e-05 (541s)
+[light_g1_elementwise_s0] finished: {'name': 'light_g1_elementwise_s0', 'seed': 0, 'steps': 1200, 'diverged': False, 'val_loss': 4.449361664908273, 'test_loss': 4.348731734673308, 'val_ppl': 85.572302760613, 'test_ppl': 77.38026196276823}

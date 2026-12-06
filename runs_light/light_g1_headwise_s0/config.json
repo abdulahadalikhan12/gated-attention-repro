@@ -1,0 +1,39 @@
+{
+  "name": "light_g1_headwise",
+  "data": {
+    "dir": "data",
+    "data_seed": 1234
+  },
+  "model": {
+    "vocab_size": 8192,
+    "seq_len": 128,
+    "d_model": 128,
+    "n_layer": 4,
+    "n_head": 4,
+    "ffn_dim": 344,
+    "qk_norm": true,
+    "gate_pos": "sdpa",
+    "gate_gran": "headwise",
+    "gate_act": "sigmoid",
+    "gate_mode": "mult",
+    "sdpa_norm": false
+  },
+  "train": {
+    "batch_size": 16,
+    "max_steps": 1200,
+    "warmup_steps": 100,
+    "lr": 0.002,
+    "min_lr_ratio": 0.01,
+    "weight_decay": 0.1,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "grad_clip": 1.0,
+    "eval_interval": 100,
+    "eval_tokens": 32768,
+    "ckpt_every_s": 120,
+    "threads": 1
+  },
+  "seed": 0,
+  "params_non_embedding": 793984,
+  "params_total": 1842560
+}

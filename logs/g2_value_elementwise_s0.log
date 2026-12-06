@@ -1,0 +1,14 @@
+[g2_value_elementwise_s0] params (non-emb) 5,140,096  total 7,237,248
+[g2_value_elementwise_s0] step 100 loss 5.6696 val 5.1705 lr 2.00e-03 (250s)
+[g2_value_elementwise_s0] step 200 loss 4.9575 val 4.5953 lr 1.96e-03 (503s)
+[g2_value_elementwise_s0] step 300 loss 4.5037 val 4.3341 lr 1.84e-03 (744s)
+[g2_value_elementwise_s0] step 400 loss 4.3553 val 4.1464 lr 1.66e-03 (984s)
+[g2_value_elementwise_s0] step 500 loss 4.0818 val 4.0171 lr 1.42e-03 (1224s)
+[g2_value_elementwise_s0] step 600 loss 3.9614 val 3.9323 lr 1.15e-03 (1521s)
+[g2_value_elementwise_s0] step 700 loss 3.7222 val 3.8353 lr 8.72e-04 (1918s)
+[g2_value_elementwise_s0] step 800 loss 3.6819 val 3.7694 lr 6.01e-04 (2319s)
+[g2_value_elementwise_s0] step 900 loss 3.6306 val 3.7181 lr 3.64e-04 (2711s)
+[g2_value_elementwise_s0] step 1000 loss 3.3823 val 3.6774 lr 1.79e-04 (3089s)
+[g2_value_elementwise_s0] step 1100 loss 3.4723 val 3.6577 lr 6.09e-05 (3480s)
+[g2_value_elementwise_s0] step 1200 loss 3.4402 val 3.6516 lr 2.00e-05 (3728s)
+[g2_value_elementwise_s0] finished: {'name': 'g2_value_elementwise_s0', 'seed': 0, 'steps': 1200, 'diverged': False, 'val_loss': 3.758260972245477, 'test_loss': 3.6675060687087795, 'val_ppl': 42.87380237903491, 'test_ppl': 39.15413627003443}

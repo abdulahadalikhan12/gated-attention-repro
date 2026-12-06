@@ -19,7 +19,7 @@ import torch
 from .model import GPT, ModelConfig
 from .train import evaluate, load_tokens, with_bos
 
-MAIN = ["baseline_s0", "g1_elementwise_s0", "g1_headwise_s0", "bos_baseline_s0", "bos_g1_elementwise_s0"]
+MAIN = ["baseline_s0", "g1_elementwise_s0", "g1_headwise_s0", "bos_baseline_s0", "bos_g1_elementwise_s0", "bos_noqknorm_baseline_s0", "bos_noqknorm_g1_elementwise_s0"]
 PROMPTS = [" = Valkyria Chronicles III = \n", " The town was founded in", " In 1914 , the"]
 
 
@@ -78,6 +78,13 @@ def attention_maps(run_dir, data_dir, layers=(1, 3, 5), T=64):
     _, _, st = model(x, return_stats=True)
     maps = {str(l): st["attn"][l][0].mean(0).numpy().tolist() for l in layers}  # mean over heads
     json.dump(maps, open(os.path.join(run_dir, "attn_maps.json"), "w"))
+    # the single head with the largest first-token share in each layer (where a sink would show up)
+    top = {}
+    for l in layers:
+        a = st["attn"][l][0]
+        h = int(a[:, 1:, 0].mean(-1).argmax())
+        top[str(l)] = {"head": h, "map": a[h].numpy().tolist()}
+    json.dump(top, open(os.path.join(run_dir, "attn_maps_tophead.json"), "w"))
 
 
 @torch.no_grad()

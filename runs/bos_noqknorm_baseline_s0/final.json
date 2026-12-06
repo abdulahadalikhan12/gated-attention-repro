@@ -1,0 +1,10 @@
+{
+  "name": "bos_noqknorm_baseline_s0",
+  "seed": 0,
+  "steps": 1200,
+  "diverged": false,
+  "val_loss": 3.8252444827750622,
+  "test_loss": 3.7331963715198113,
+  "val_ppl": 45.84400706642265,
+  "test_ppl": 41.81254321873375
+}

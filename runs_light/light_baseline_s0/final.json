@@ -1,0 +1,10 @@
+{
+  "name": "light_baseline_s0",
+  "seed": 0,
+  "steps": 1200,
+  "diverged": false,
+  "val_loss": 4.572126126418708,
+  "test_loss": 4.468711178956433,
+  "val_ppl": 96.74959311958362,
+  "test_ppl": 87.24420835173052
+}

@@ -1,0 +1,10 @@
+{
+  "name": "bos_baseline_s0",
+  "seed": 0,
+  "steps": 1200,
+  "diverged": false,
+  "val_loss": 3.8056567435238717,
+  "test_loss": 3.7164491080633244,
+  "val_ppl": 44.95476417060575,
+  "test_ppl": 41.11812854459115
+}

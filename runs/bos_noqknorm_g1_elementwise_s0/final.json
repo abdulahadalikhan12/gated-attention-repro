@@ -1,0 +1,10 @@
+{
+  "name": "bos_noqknorm_g1_elementwise_s0",
+  "seed": 0,
+  "steps": 1200,
+  "diverged": false,
+  "val_loss": 3.778332716302027,
+  "test_loss": 3.6883594925543397,
+  "val_ppl": 43.74304883032804,
+  "test_ppl": 39.97920694387955
+}

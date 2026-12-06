@@ -43,6 +43,9 @@ def load(runs):
         p = os.path.join(d, "attn_maps.json")
         if os.path.exists(p):
             r["maps"] = json.load(open(p))
+        p = os.path.join(d, "attn_maps_tophead.json")
+        if os.path.exists(p):
+            r["maps_top"] = json.load(open(p))
         p = os.path.join(d, "samples.json")
         if os.path.exists(p):
             r["samples"] = json.load(open(p))
@@ -178,11 +181,13 @@ def fig_sink(R, out):
     plt.close(fig)
 
 
-def fig_maps(R, out):
-    names = [n for n in ["baseline_s0", "g1_elementwise_s0"] if "maps" in R.get(n, {})]
+def fig_maps(R, out, names=("baseline_s0", "g1_elementwise_s0"), key="maps", fname="attention_maps.png",
+             title="Attention maps (mean over heads, first 64 tokens of a validation passage)"):
+    from matplotlib.colors import PowerNorm
+    names = [n for n in names if key in R.get(n, {})]
     if not names:
         return
-    layers = list(R[names[0]]["maps"].keys())
+    layers = list(R[names[0]][key].keys())
     fig, axes = plt.subplots(len(names), len(layers), figsize=(3.2 * len(layers), 3.2 * len(names)))
     axes = np.atleast_2d(axes)
     for i, n in enumerate(names):
@@ -191,9 +196,37 @@ def fig_maps(R, out):
             axes[i, j].imshow(m, cmap="Blues", vmin=0, vmax=min(1, m.max()))
             axes[i, j].set_title(f"{LABEL[n[:-3]].split(' (')[0]} – layer {int(l) + 1}", fontsize=9)
             axes[i, j].set_xticks([]); axes[i, j].set_yticks([]); axes[i, j].grid(False)
-    fig.suptitle("Attention maps (mean over heads, first 64 tokens of a validation passage)")
-    fig.savefig(os.path.join(out, "attention_maps.png"))
+    fig.suptitle(title)
+    fig.savefig(os.path.join(out, fname))
     plt.close(fig)
+
+
+NICE = {"baseline": "Baseline", "g1_elementwise": "G1 gate", "bos_baseline": "BOS baseline",
+        "bos_g1_elementwise": "BOS + G1 gate", "bos_noqknorm_baseline": "BOS, no QK-norm",
+        "bos_noqknorm_g1_elementwise": "BOS, no QK-norm + G1 gate"}
+
+
+def fig_sink_bos(R, out):
+    """Sink experiments: every window starts with BOS; with and without QK-norm."""
+    pairs = [("bos_baseline_s0", "bos_g1_elementwise_s0", "-"), ("bos_noqknorm_baseline_s0", "bos_noqknorm_g1_elementwise_s0", "--")]
+    fig, axes = plt.subplots(1, 2, figsize=(11, 3.8))
+    res = {}
+    for b, g, ls in pairs:
+        for n, col in ((b, C["baseline"]), (g, C["g1_elementwise"])):
+            a = R.get(n, {}).get("analysis")
+            if not a:
+                continue
+            L = np.arange(1, len(a["first_token_attn"]) + 1)
+            axes[0].plot(L, 100 * np.array(a["first_token_attn_max_head"]), color=col, ls=ls, marker="o", label=NICE[n[:-3]])
+            axes[1].plot(L, a["max_act"], color=col, ls=ls, marker="o", label=NICE[n[:-3]])
+            res[n[:-3]] = {"sink_top_head_max": max(a["first_token_attn_max_head"]), "sink_avg": float(np.mean(a["first_token_attn"])),
+                           "max_act": max(a["max_act"]), "val_ppl": R[n]["final"].get("val_ppl")}
+    axes[0].set(title="Attention on BOS, most sink-like head per layer", xlabel="layer", ylabel="% of attention")
+    axes[1].set(title="Max |hidden state| per layer", xlabel="layer", ylabel="max activation")
+    axes[0].legend(frameon=False, fontsize=8)
+    fig.savefig(os.path.join(out, "sink_bos.png"))
+    plt.close(fig)
+    return res
 
 
 def fig_length(R, out):
@@ -228,9 +261,12 @@ def main():
     lr = fig_lr(R, a.out)
     fig_sink(R, a.out)
     fig_maps(R, a.out)
+    fig_maps(R, a.out, names=("bos_noqknorm_baseline_s0", "bos_noqknorm_g1_elementwise_s0"), key="maps_top",
+             fname="attention_maps_bos.png", title="Most BOS-attending head per layer (BOS runs without QK-norm, 64 tokens)")
+    sink = fig_sink_bos(R, a.out)
     ln = fig_length(R, a.out)
     summary = {"variants": [{"variant": v, "val_ppl_mean": m, "val_ppl_std": s, "n": n} for v, m, s, n in rows or []],
-               "lr_sweep": lr, "length": ln}
+               "lr_sweep": lr, "length": ln, "sink_bos": sink}
     for v in ["baseline", "g1_elementwise", "g1_headwise"]:
         rs = seeds(R, v)
         if rs:

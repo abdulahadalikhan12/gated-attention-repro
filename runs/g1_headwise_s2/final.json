@@ -1,0 +1,10 @@
+{
+  "name": "g1_headwise_s2",
+  "seed": 2,
+  "steps": 1200,
+  "diverged": false,
+  "val_loss": 3.7343180339116517,
+  "test_loss": 3.638728946211221,
+  "val_ppl": 41.859469088541196,
+  "test_ppl": 38.04345070913657
+}

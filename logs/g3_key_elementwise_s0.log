@@ -1,0 +1,13 @@
+[g3_key_elementwise_s0] params (non-emb) 5,140,096  total 7,237,248
+[g3_key_elementwise_s0] step 100 loss 5.7722 val 5.2896 lr 2.00e-03 (240s)
+[g3_key_elementwise_s0] step 200 loss 5.1917 val 4.7801 lr 1.96e-03 (487s)
+[g3_key_elementwise_s0] step 300 loss 4.6910 val 4.4638 lr 1.84e-03 (731s)
+[g3_key_elementwise_s0] step 400 loss 4.4810 val 4.2349 lr 1.66e-03 (972s)
+[g3_key_elementwise_s0] step 500 loss 4.2047 val 4.0862 lr 1.42e-03 (1215s)
+[g3_key_elementwise_s0] step 600 loss 4.0961 val 3.9986 lr 1.15e-03 (1462s)
+[g3_key_elementwise_s0] step 700 loss 3.8760 val 3.9052 lr 8.72e-04 (1704s)
+[g3_key_elementwise_s0] step 800 loss 3.7936 val 3.8185 lr 6.01e-04 (1946s)
+[g3_key_elementwise_s0] step 900 loss 3.7589 val 3.7604 lr 3.64e-04 (2188s)
+[g3_key_elementwise_s0] step 1000 loss 3.5388 val 3.7181 lr 1.79e-04 (2435s)
+[g3_key_elementwise_s0] time budget reached at step 1030; checkpoint saved, re-run to resume
+[g3_key_elementwise_s0] resumed at step 1030

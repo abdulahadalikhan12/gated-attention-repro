@@ -1,0 +1,16 @@
+[g1_elementwise_s1] params (non-emb) 5,140,096  total 7,237,248
+[g1_elementwise_s1] step 100 loss 5.6295 val 5.1481 lr 2.00e-03 (240s)
+[g1_elementwise_s1] step 200 loss 4.8567 val 4.5862 lr 1.96e-03 (484s)
+[g1_elementwise_s1] time budget reached at step 241; checkpoint saved, re-run to resume
+[g1_elementwise_s1] resumed at step 241
+[g1_elementwise_s1] step 300 loss 4.5019 val 4.3085 lr 1.84e-03 (147s)
+[g1_elementwise_s1] step 400 loss 4.3123 val 4.1443 lr 1.66e-03 (392s)
+[g1_elementwise_s1] step 500 loss 4.1638 val 4.0075 lr 1.42e-03 (646s)
+[g1_elementwise_s1] step 600 loss 3.8791 val 3.9282 lr 1.15e-03 (906s)
+[g1_elementwise_s1] step 700 loss 3.7407 val 3.8399 lr 8.72e-04 (1159s)
+[g1_elementwise_s1] step 800 loss 3.7198 val 3.7615 lr 6.01e-04 (1408s)
+[g1_elementwise_s1] step 900 loss 3.4560 val 3.7050 lr 3.64e-04 (1659s)
+[g1_elementwise_s1] step 1000 loss 3.5481 val 3.6675 lr 1.79e-04 (1904s)
+[g1_elementwise_s1] step 1100 loss 3.4598 val 3.6531 lr 6.09e-05 (2147s)
+[g1_elementwise_s1] step 1200 loss 3.3413 val 3.6454 lr 2.00e-05 (2388s)
+[g1_elementwise_s1] finished: {'name': 'g1_elementwise_s1', 'seed': 1, 'steps': 1200, 'diverged': False, 'val_loss': 3.743666187548508, 'test_loss': 3.647192193664575, 'val_ppl': 42.25261255651123, 'test_ppl': 38.36678815893168}

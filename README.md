@@ -46,7 +46,7 @@ python -m src.train --config configs/exp/baseline.yaml --seed 0 --set train.lr=6
 
 ## Light config for a CPU-only laptop (Windows, 8 GB RAM)
 
-The `configs/light/` models are 4 layers with d=128: 1.2M non-embedding parameters, context 128 and batch 16. Each run trains for 600 steps and peaks under 1 GB of RAM. The three runs (baseline, G1 elementwise, G1 headwise) take roughly 5–15 minutes each on a 4-core laptop.
+The `configs/light/` models are 4 layers with d=128: 0.86M non-embedding parameters (1.9M total), context 128 and batch 16. Each run trains for 1,200 steps (2.5M tokens). We measured a peak of about 1.4 GB of RAM. On one busy cloud core, 600 steps took about 5.5 minutes, so expect roughly 10–15 minutes per run on a 4-core laptop, and about 30–45 minutes for all three runs (baseline, G1 elementwise, G1 headwise).
 
 In Windows PowerShell:
 

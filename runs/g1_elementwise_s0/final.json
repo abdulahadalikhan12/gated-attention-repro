@@ -1,0 +1,10 @@
+{
+  "name": "g1_elementwise_s0",
+  "seed": 0,
+  "steps": 1200,
+  "diverged": false,
+  "val_loss": 3.7406666903987285,
+  "test_loss": 3.6545162552321204,
+  "val_ppl": 42.12606584870014,
+  "test_ppl": 38.648820427679595
+}

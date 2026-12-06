@@ -1,0 +1,10 @@
+{
+  "name": "light_g1_elementwise_s0",
+  "seed": 0,
+  "steps": 1200,
+  "diverged": false,
+  "val_loss": 4.449361664908273,
+  "test_loss": 4.348731734673308,
+  "val_ppl": 85.572302760613,
+  "test_ppl": 77.38026196276823
+}

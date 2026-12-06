@@ -1,0 +1,10 @@
+{
+  "name": "baseline_lr6.0e-3_s0",
+  "seed": 0,
+  "steps": 1200,
+  "diverged": false,
+  "val_loss": 3.845165362625398,
+  "test_loss": 3.750653869187586,
+  "val_ppl": 46.76641712905523,
+  "test_ppl": 42.548894317223144
+}

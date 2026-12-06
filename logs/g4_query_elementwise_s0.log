@@ -1,0 +1,13 @@
+[g4_query_elementwise_s0] params (non-emb) 5,140,096  total 7,237,248
+[g4_query_elementwise_s0] step 100 loss 5.7580 val 5.2897 lr 2.00e-03 (245s)
+[g4_query_elementwise_s0] step 200 loss 5.1797 val 4.7696 lr 1.96e-03 (486s)
+[g4_query_elementwise_s0] step 300 loss 4.6746 val 4.4592 lr 1.84e-03 (734s)
+[g4_query_elementwise_s0] step 400 loss 4.4777 val 4.2438 lr 1.66e-03 (973s)
+[g4_query_elementwise_s0] step 500 loss 4.1961 val 4.0996 lr 1.42e-03 (1213s)
+[g4_query_elementwise_s0] step 600 loss 4.0976 val 3.9981 lr 1.15e-03 (1453s)
+[g4_query_elementwise_s0] step 700 loss 3.8583 val 3.9013 lr 8.72e-04 (1698s)
+[g4_query_elementwise_s0] step 800 loss 3.8018 val 3.8159 lr 6.01e-04 (1940s)
+[g4_query_elementwise_s0] step 900 loss 3.7683 val 3.7638 lr 3.64e-04 (2183s)
+[g4_query_elementwise_s0] step 1000 loss 3.5344 val 3.7153 lr 1.79e-04 (2430s)
+[g4_query_elementwise_s0] time budget reached at step 1013; checkpoint saved, re-run to resume
+[g4_query_elementwise_s0] resumed at step 1013
