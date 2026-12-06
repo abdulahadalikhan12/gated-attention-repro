@@ -1,0 +1,3 @@
+- {config: configs/light/baseline.yaml, seed: 0}
+- {config: configs/light/g1_elementwise.yaml, seed: 0}
+- {config: configs/light/g1_headwise.yaml, seed: 0}

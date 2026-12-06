@@ -1,0 +1,16 @@
+# Laptop config: Windows/macOS/Linux CPU, 8 GB RAM. ~1.2M non-embedding params, ~10-20 min per run on 4 cores.
+base: ../base.yaml
+name: light_base
+model:
+  seq_len: 128
+  d_model: 128
+  n_layer: 4
+  n_head: 4
+  ffn_dim: 344
+train:
+  batch_size: 16
+  max_steps: 600
+  warmup_steps: 50
+  eval_interval: 50
+  eval_tokens: 32768
+  threads: 4

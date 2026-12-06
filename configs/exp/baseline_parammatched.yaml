@@ -1,0 +1,4 @@
+base: ../base.yaml
+name: baseline_parammatched
+# FFN widened so non-embedding params match g1_elementwise (+65,536 per layer)
+model: {ffn_dim: 773}

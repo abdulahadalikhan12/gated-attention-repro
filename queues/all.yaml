@@ -1,0 +1,68 @@
+- config: configs/exp/baseline.yaml
+  seed: 0
+- config: configs/exp/g1_elementwise.yaml
+  seed: 0
+- config: configs/exp/g1_headwise.yaml
+  seed: 0
+- config: configs/exp/baseline.yaml
+  seed: 1
+- config: configs/exp/g1_elementwise.yaml
+  seed: 1
+- config: configs/exp/g1_headwise.yaml
+  seed: 1
+- config: configs/exp/baseline.yaml
+  seed: 2
+- config: configs/exp/g1_elementwise.yaml
+  seed: 2
+- config: configs/exp/g1_headwise.yaml
+  seed: 2
+- config: configs/exp/baseline.yaml
+  seed: 0
+  set:
+  - train.lr=6.0e-3
+  - name=baseline_lr6.0e-3
+- config: configs/exp/g1_elementwise.yaml
+  seed: 0
+  set:
+  - train.lr=6.0e-3
+  - name=g1_elementwise_lr6.0e-3
+- config: configs/exp/baseline.yaml
+  seed: 0
+  set:
+  - train.lr=1.2e-2
+  - name=baseline_lr1.2e-2
+- config: configs/exp/g1_elementwise.yaml
+  seed: 0
+  set:
+  - train.lr=1.2e-2
+  - name=g1_elementwise_lr1.2e-2
+- config: configs/exp/baseline.yaml
+  seed: 0
+  set:
+  - train.lr=2.4e-2
+  - name=baseline_lr2.4e-2
+- config: configs/exp/g1_elementwise.yaml
+  seed: 0
+  set:
+  - train.lr=2.4e-2
+  - name=g1_elementwise_lr2.4e-2
+- config: configs/exp/g2_value_elementwise.yaml
+  seed: 0
+- config: configs/exp/g3_key_elementwise.yaml
+  seed: 0
+- config: configs/exp/g4_query_elementwise.yaml
+  seed: 0
+- config: configs/exp/g5_dense_elementwise.yaml
+  seed: 0
+- config: configs/exp/g1_headshared.yaml
+  seed: 0
+- config: configs/exp/g2_value_headwise.yaml
+  seed: 0
+- config: configs/exp/g1_silu_mult.yaml
+  seed: 0
+- config: configs/exp/g1_silu_additive.yaml
+  seed: 0
+- config: configs/exp/sdpa_rmsnorm.yaml
+  seed: 0
+- config: configs/exp/baseline_parammatched.yaml
+  seed: 0

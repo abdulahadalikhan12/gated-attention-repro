@@ -1,0 +1,3 @@
+base: base.yaml
+name: light_g1_elementwise
+model: {gate_pos: sdpa, gate_gran: elementwise}

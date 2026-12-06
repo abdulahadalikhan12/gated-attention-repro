@@ -1,0 +1,9 @@
+data/raw/
+data/*.bin
+data/tokenizer.json
+runs/**/ckpt.pt
+runs/**/ckpt.pt.tmp
+runs/**/model.pt
+__pycache__/
+*.pyc
+logs_queue.txt

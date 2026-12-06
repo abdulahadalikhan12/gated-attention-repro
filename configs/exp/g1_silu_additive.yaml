@@ -1,0 +1,3 @@
+base: ../base.yaml
+name: g1_silu_additive
+model: {gate_pos: sdpa, gate_gran: elementwise, gate_act: silu, gate_mode: additive}

@@ -1,0 +1,3 @@
+base: ../base.yaml
+name: g3_key_elementwise
+model: {gate_pos: key, gate_gran: elementwise}

@@ -1,0 +1,3 @@
+base: ../base.yaml
+name: g5_dense_elementwise
+model: {gate_pos: dense, gate_gran: elementwise}

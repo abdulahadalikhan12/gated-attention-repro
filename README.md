@@ -1,0 +1,85 @@
+# Gated Attention: a small-scale reproduction
+
+This repo reproduces the main experiments of **Gated Attention for Large Language Models: Non-linearity, Sparsity, and Attention-Sink-Free** (Qiu et al., NeurIPS 2025 Best Paper, [arXiv:2505.06708](https://arxiv.org/abs/2505.06708), [official code](https://github.com/qiuzh20/gated_attention)) at CPU scale. It is an NLP course project.
+
+The paper's main finding is that one change to softmax attention helps: a head-specific sigmoid gate on the output of scaled dot-product attention, `Y' = Y ⊙ σ(X W_θ)`, applied before the output projection. It is called gate position **G1**. The paper reports that it lowers perplexity, removes the attention sink, cuts massive activations and makes training at high learning rates more stable. We test those claims, plus the paper's ablations over gate position, granularity and activation, using 6.8M-parameter Qwen3-style models trained on WikiText-2.
+
+**Results and analysis: [REPORT.md](REPORT.md).**
+
+## Repository layout
+
+```
+src/data.py      download WikiText-2, train byte-level BPE (8192), write uint16 token files
+src/model.py     Qwen3-style decoder (RMSNorm, RoPE, SwiGLU, QK-norm) + all gate variants G1-G5
+src/train.py     training loop: fixed seeds, deterministic batches, JSONL metrics, checkpoint/resume
+src/config.py    YAML configs with `base:` inheritance and `--set key=value` overrides
+src/analyze.py   attention-sink share, max activations, gate statistics, length extrapolation, samples
+src/plots.py     every figure in figures/ and figures/summary.json
+scripts/run_queue.py   resumable experiment queue with N parallel workers and a time budget
+configs/base.yaml      shared cloud settings;  configs/exp/*.yaml  one file per variant
+configs/light/*.yaml   laptop settings (see below)
+queues/all.yaml        the 25 cloud runs;  queues/light.yaml  the 3 laptop runs
+runs/<name>_s<seed>/   config.json, metrics.jsonl (every step), final.json, analysis.json
+```
+
+## Reproducing the cloud experiments
+
+Tested with Python 3.13 and PyTorch 2.x on CPU. The runs used a 4-vCPU, 15 GB machine.
+
+```bash
+python -m venv venv && source venv/bin/activate
+pip install -r requirements.txt
+python -m src.data --out data                      # ~11 MB download, ~1 min
+python scripts/run_queue.py queues/all.yaml --workers 2 --threads 2 --budget_min 110
+python -m src.analyze --runs runs
+python -m src.plots --runs runs --out figures
+```
+
+Each run takes about 45 minutes with 2 threads. The whole queue takes about 10 hours of machine time. `run_queue.py` stops cleanly when its time budget runs out, with every worker saving a checkpoint, so you can run the same command again to continue. Finished runs are skipped, and interrupted runs resume from `ckpt.pt`. Checkpoints are written atomically every 2 minutes. Resuming gives the same result as an uninterrupted run, because the batch for each step depends only on `(seed, step)`.
+
+To run a single experiment:
+
+```bash
+python -m src.train --config configs/exp/g1_elementwise.yaml --seed 1
+python -m src.train --config configs/exp/baseline.yaml --seed 0 --set train.lr=6e-3 name=baseline_lr6e-3
+```
+
+## Light config for a CPU-only laptop (Windows, 8 GB RAM)
+
+The `configs/light/` models are 4 layers with d=128: 1.2M non-embedding parameters, context 128 and batch 16. Each run trains for 600 steps and peaks under 1 GB of RAM. The three runs (baseline, G1 elementwise, G1 headwise) take roughly 5–15 minutes each on a 4-core laptop.
+
+In Windows PowerShell:
+
+```powershell
+py -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install numpy tokenizers pyyaml matplotlib
+python -m src.data --out data
+python scripts/run_queue.py queues/light.yaml --workers 1 --threads 4 --budget_min 600 --out runs_light
+python -m src.analyze --runs runs_light
+python -m src.plots --runs runs_light --out figures_light
+```
+
+If PowerShell blocks `Activate.ps1`, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once. If you have fewer cores, set `--threads` to match. You can stop the queue with Ctrl+C and rerun the same command to resume from the last checkpoint.
+
+The light models are too small to show the effects as clearly as the cloud runs. Use them to check that the pipeline works end to end and to see the direction of the G1 effect.
+
+## Gate variants implemented (`model:` keys)
+
+| config | paper | what is gated |
+|---|---|---|
+| `gate_pos: sdpa` | G1 | SDPA output per head, before `o_proj` (**the paper's recommended setting**) |
+| `gate_pos: value` | G2 | output of `v_proj` |
+| `gate_pos: key` | G3 | output of `k_proj` |
+| `gate_pos: query` | G4 | output of `q_proj` |
+| `gate_pos: dense` | G5 | output of `o_proj` |
+| `gate_gran` | | `elementwise` (one score per channel), `headwise` (one scalar per head), `headshared` (shared across heads) |
+| `gate_act`, `gate_mode` | | `sigmoid`/`silu`, `mult`/`additive` |
+| `sdpa_norm: true` | Table 3 | RMSNorm on each head's SDPA output, with no gate (non-linearity control) |
+
+The gate input `X` is the pre-normalised hidden state that feeds the attention block, as in the official `modeling_qwen3.py`.
+
+## Differences from the paper
+
+The paper trains 1.7B dense and 15B MoE models on 400B–3.5T private tokens with context 4096. We train 6.8M-parameter models on about 9.8M tokens of WikiText-2, which is about 3.7 epochs, with context 256. We use plain multi-head attention rather than GQA, and we report validation and test perplexity instead of downstream benchmarks. The cloud environment could not reach Hugging Face or the WikiText-103 host, so the data comes from the WikiText-2 copy in the PyTorch examples repository. REPORT.md discusses what these differences mean for the conclusions.
