@@ -1,0 +1,14 @@
+[g1_headshared_s0] params (non-emb) 4,796,032  total 6,893,184
+[g1_headshared_s0] step 100 loss 5.6710 val 5.1753 lr 2.00e-03 (247s)
+[g1_headshared_s0] step 200 loss 4.9558 val 4.5787 lr 1.96e-03 (491s)
+[g1_headshared_s0] step 300 loss 4.4803 val 4.3289 lr 1.84e-03 (735s)
+[g1_headshared_s0] step 400 loss 4.3493 val 4.1370 lr 1.66e-03 (988s)
+[g1_headshared_s0] step 500 loss 4.0691 val 4.0117 lr 1.42e-03 (1233s)
+[g1_headshared_s0] step 600 loss 3.9800 val 3.9277 lr 1.15e-03 (1471s)
+[g1_headshared_s0] step 700 loss 3.7526 val 3.8375 lr 8.72e-04 (1718s)
+[g1_headshared_s0] step 800 loss 3.6877 val 3.7713 lr 6.01e-04 (1955s)
+[g1_headshared_s0] step 900 loss 3.6381 val 3.7192 lr 3.64e-04 (2189s)
+[g1_headshared_s0] step 1000 loss 3.3892 val 3.6792 lr 1.79e-04 (2419s)
+[g1_headshared_s0] step 1100 loss 3.4756 val 3.6547 lr 6.09e-05 (2654s)
+[g1_headshared_s0] step 1200 loss 3.4462 val 3.6480 lr 2.00e-05 (2886s)
+[g1_headshared_s0] finished: {'name': 'g1_headshared_s0', 'seed': 0, 'steps': 1200, 'diverged': False, 'val_loss': 3.749879757706985, 'test_loss': 3.6597448045213703, 'val_ppl': 42.515969475038645, 'test_ppl': 38.85142689764786}

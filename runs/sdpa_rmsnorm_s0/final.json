@@ -1,0 +1,10 @@
+{
+  "name": "sdpa_rmsnorm_s0",
+  "seed": 0,
+  "steps": 1200,
+  "diverged": false,
+  "val_loss": 3.954445768652945,
+  "test_loss": 3.8635857842047883,
+  "val_ppl": 52.16677346972351,
+  "test_ppl": 47.63585739227448
+}

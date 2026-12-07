@@ -1,0 +1,14 @@
+[sdpa_rmsnorm_s0] params (non-emb) 4,747,072  total 6,844,224
+[sdpa_rmsnorm_s0] step 100 loss 5.9746 val 5.4655 lr 2.00e-03 (427s)
+[sdpa_rmsnorm_s0] step 200 loss 5.3817 val 4.9332 lr 1.96e-03 (845s)
+[sdpa_rmsnorm_s0] step 300 loss 4.9015 val 4.6582 lr 1.84e-03 (1261s)
+[sdpa_rmsnorm_s0] step 400 loss 4.7627 val 4.4635 lr 1.66e-03 (1688s)
+[sdpa_rmsnorm_s0] step 500 loss 4.4833 val 4.3060 lr 1.42e-03 (2110s)
+[sdpa_rmsnorm_s0] step 600 loss 4.3787 val 4.1920 lr 1.15e-03 (2528s)
+[sdpa_rmsnorm_s0] step 700 loss 4.1731 val 4.0914 lr 8.72e-04 (2944s)
+[sdpa_rmsnorm_s0] step 800 loss 4.1181 val 4.0017 lr 6.01e-04 (3370s)
+[sdpa_rmsnorm_s0] step 900 loss 4.0490 val 3.9458 lr 3.64e-04 (3804s)
+[sdpa_rmsnorm_s0] step 1000 loss 3.8839 val 3.9047 lr 1.79e-04 (4227s)
+[sdpa_rmsnorm_s0] step 1100 loss 3.9341 val 3.8760 lr 6.09e-05 (4650s)
+[sdpa_rmsnorm_s0] step 1200 loss 3.9170 val 3.8700 lr 2.00e-05 (5068s)
+[sdpa_rmsnorm_s0] finished: {'name': 'sdpa_rmsnorm_s0', 'seed': 0, 'steps': 1200, 'diverged': False, 'val_loss': 3.954445768652945, 'test_loss': 3.8635857842047883, 'val_ppl': 52.16677346972351, 'test_ppl': 47.63585739227448}

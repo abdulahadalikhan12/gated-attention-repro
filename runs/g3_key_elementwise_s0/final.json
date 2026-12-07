@@ -1,0 +1,10 @@
+{
+  "name": "g3_key_elementwise_s0",
+  "seed": 0,
+  "steps": 1200,
+  "diverged": false,
+  "val_loss": 3.78223275060464,
+  "test_loss": 3.6968306626079577,
+  "val_ppl": 43.913981325904594,
+  "test_ppl": 40.319316132023744
+}

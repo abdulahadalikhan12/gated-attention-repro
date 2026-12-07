@@ -1,0 +1,10 @@
+{
+  "name": "baseline_parammatched_s0",
+  "seed": 0,
+  "steps": 1200,
+  "diverged": false,
+  "val_loss": 3.801612707848575,
+  "test_loss": 3.7070457402575414,
+  "val_ppl": 44.773332605650225,
+  "test_ppl": 40.733291874485325
+}

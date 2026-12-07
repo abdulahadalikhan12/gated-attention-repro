@@ -1,0 +1,10 @@
+{
+  "name": "g1_silu_mult_s0",
+  "seed": 0,
+  "steps": 1200,
+  "diverged": false,
+  "val_loss": 3.7674632025023698,
+  "test_loss": 3.679569934702902,
+  "val_ppl": 43.270157860739445,
+  "test_ppl": 39.62934720022377
+}

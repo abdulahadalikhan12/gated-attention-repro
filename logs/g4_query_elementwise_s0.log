@@ -11,3 +11,6 @@
 [g4_query_elementwise_s0] step 1000 loss 3.5344 val 3.7153 lr 1.79e-04 (2430s)
 [g4_query_elementwise_s0] time budget reached at step 1013; checkpoint saved, re-run to resume
 [g4_query_elementwise_s0] resumed at step 1013
+[g4_query_elementwise_s0] step 1100 loss 3.5983 val 3.6933 lr 6.09e-05 (216s)
+[g4_query_elementwise_s0] step 1200 loss 3.5941 val 3.6868 lr 2.00e-05 (467s)
+[g4_query_elementwise_s0] finished: {'name': 'g4_query_elementwise_s0', 'seed': 0, 'steps': 1200, 'diverged': False, 'val_loss': 3.7849910785233565, 'test_loss': 3.690669751582924, 'val_ppl': 44.035277697296, 'test_ppl': 40.071676040331845}

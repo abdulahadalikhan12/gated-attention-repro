@@ -1,0 +1,10 @@
+{
+  "name": "g1_headshared_s0",
+  "seed": 0,
+  "steps": 1200,
+  "diverged": false,
+  "val_loss": 3.749879757706985,
+  "test_loss": 3.6597448045213703,
+  "val_ppl": 42.515969475038645,
+  "test_ppl": 38.85142689764786
+}

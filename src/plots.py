@@ -31,7 +31,7 @@ LABEL = {"baseline": "Baseline", "g1_elementwise": "G1 SDPA gate (elementwise)",
 def load(runs):
     R = {}
     for d in sorted(glob.glob(os.path.join(runs, "*"))):
-        name = os.path.basename(d)
+        name = os.path.basename(d).removeprefix("light_")  # light (laptop) runs share variant names
         r = {"metrics": []}
         mp = os.path.join(d, "metrics.jsonl")
         if os.path.exists(mp):
@@ -109,7 +109,7 @@ def fig_variants(R, out):
     lo = min(r[1] for r in rows)
     ax.set_xlim(lo * 0.9, max(r[1] for r in rows) * 1.06)
     ax.set_xlabel("validation perplexity (lower is better)")
-    ax.set_title("All variants at LR 2e-3 (seed 0 unless n shown)")
+    ax.set_title("All variants at LR 2e-3 (seed 0 unless n shown; % vs 3-seed baseline mean)")
     ax.grid(axis="y", visible=False)
     fig.savefig(os.path.join(out, "variants_ppl.png"))
     plt.close(fig)
@@ -135,7 +135,7 @@ def fig_lr(R, out):
                 if p[2]:
                     ax.scatter([p[0]], [ax.get_ylim()[1]], marker="x", color=C[v], s=60)
     ax.set_xscale("log")
-    ax.set(xlabel="peak learning rate", ylabel="final validation perplexity", title="Learning-rate sweep (x = diverged)")
+    ax.set(xlabel="peak learning rate", ylabel="final validation perplexity", title="Learning-rate sweep (no run diverged)")
     ax.legend(frameon=False)
     fig.savefig(os.path.join(out, "lr_sweep.png"))
     plt.close(fig)
@@ -192,9 +192,12 @@ def fig_maps(R, out, names=("baseline_s0", "g1_elementwise_s0"), key="maps", fna
     axes = np.atleast_2d(axes)
     for i, n in enumerate(names):
         for j, l in enumerate(layers):
-            m = np.array(R[n]["maps"][l])
-            axes[i, j].imshow(m, cmap="Blues", vmin=0, vmax=min(1, m.max()))
-            axes[i, j].set_title(f"{LABEL[n[:-3]].split(' (')[0]} – layer {int(l) + 1}", fontsize=9)
+            e = R[n][key][l]
+            m = np.array(e["map"] if isinstance(e, dict) else e)
+            axes[i, j].imshow(m, cmap="Blues", norm=PowerNorm(0.5, vmin=0, vmax=1))
+            hd = f", head {e['head']}" if isinstance(e, dict) else ""
+            lab = NICE.get(n[:-3], n[:-3]).replace("BOS, no QK-norm + ", "").replace("BOS, no QK-norm", "Baseline")
+            axes[i, j].set_title(f"{lab} – layer {int(l) + 1}{hd}", fontsize=9)
             axes[i, j].set_xticks([]); axes[i, j].set_yticks([]); axes[i, j].grid(False)
     fig.suptitle(title)
     fig.savefig(os.path.join(out, fname))

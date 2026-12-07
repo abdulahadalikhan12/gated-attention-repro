@@ -1,0 +1,10 @@
+{
+  "name": "g1_silu_additive_s0",
+  "seed": 0,
+  "steps": 1200,
+  "diverged": false,
+  "val_loss": 3.7994967584799686,
+  "test_loss": 3.7085632321951696,
+  "val_ppl": 44.678694660652624,
+  "test_ppl": 40.79515124017154
+}

@@ -4,7 +4,7 @@ This repo reproduces the main experiments of **Gated Attention for Large Languag
 
 The paper's main finding is that one change to softmax attention helps: a head-specific sigmoid gate on the output of scaled dot-product attention, `Y' = Y ⊙ σ(X W_θ)`, applied before the output projection. It is called gate position **G1**. The paper reports that it lowers perplexity, removes the attention sink, cuts massive activations and makes training at high learning rates more stable. We test those claims, plus the paper's ablations over gate position, granularity and activation, using 6.8M-parameter Qwen3-style models trained on WikiText-2.
 
-**Results and analysis: [REPORT.md](REPORT.md).**
+**Results and analysis: [REPORT.md](REPORT.md).** In short, the G1 gate lowers perplexity by 5.4–5.6% over 3 seeds. The gate-position ordering, the efficiency of the headwise gate and the drop in massive activations all reproduce. The attention-sink effect reproduces only once a BOS token lets a sink form. The paper's non-linearity-only controls and learning-rate stability claim do not reproduce at this scale.
 
 ## Repository layout
 
@@ -63,7 +63,7 @@ python -m src.plots --runs runs_light --out figures_light
 
 If PowerShell blocks `Activate.ps1`, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once. If you have fewer cores, set `--threads` to match. You can stop the queue with Ctrl+C and rerun the same command to resume from the last checkpoint.
 
-The light models are too small to show the effects as clearly as the cloud runs. Use them to check that the pipeline works end to end and to see the direction of the G1 effect.
+The light models are much weaker than the cloud models, but the G1 effect still shows. On our run (seed 0), validation PPL was 96.8 for the baseline, 85.6 with the G1 elementwise gate and 87.0 with the G1 headwise gate. Expect similar but not identical numbers on Windows, because CPU kernels differ slightly. Those logs are in `runs_light/`, and the curves are in `figures_light/training_curves.png`.
 
 ## Gate variants implemented (`model:` keys)
 

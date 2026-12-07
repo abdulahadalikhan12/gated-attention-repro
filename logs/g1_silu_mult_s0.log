@@ -1,0 +1,14 @@
+[g1_silu_mult_s0] params (non-emb) 5,140,096  total 7,237,248
+[g1_silu_mult_s0] step 100 loss 5.5947 val 5.1047 lr 2.00e-03 (231s)
+[g1_silu_mult_s0] step 200 loss 4.9256 val 4.5743 lr 1.96e-03 (467s)
+[g1_silu_mult_s0] step 300 loss 4.4634 val 4.3189 lr 1.84e-03 (794s)
+[g1_silu_mult_s0] step 400 loss 4.3566 val 4.1476 lr 1.66e-03 (1113s)
+[g1_silu_mult_s0] step 500 loss 4.0884 val 4.0127 lr 1.42e-03 (1350s)
+[g1_silu_mult_s0] step 600 loss 3.9811 val 3.9435 lr 1.15e-03 (1592s)
+[g1_silu_mult_s0] step 700 loss 3.7476 val 3.8512 lr 8.72e-04 (1835s)
+[g1_silu_mult_s0] step 800 loss 3.6757 val 3.7893 lr 6.01e-04 (2071s)
+[g1_silu_mult_s0] step 900 loss 3.6467 val 3.7349 lr 3.64e-04 (2303s)
+[g1_silu_mult_s0] step 1000 loss 3.4023 val 3.6925 lr 1.79e-04 (2539s)
+[g1_silu_mult_s0] step 1100 loss 3.4766 val 3.6692 lr 6.09e-05 (2776s)
+[g1_silu_mult_s0] step 1200 loss 3.4495 val 3.6640 lr 2.00e-05 (3014s)
+[g1_silu_mult_s0] finished: {'name': 'g1_silu_mult_s0', 'seed': 0, 'steps': 1200, 'diverged': False, 'val_loss': 3.7674632025023698, 'test_loss': 3.679569934702902, 'val_ppl': 43.270157860739445, 'test_ppl': 39.62934720022377}

@@ -1,0 +1,10 @@
+{
+  "name": "g4_query_elementwise_s0",
+  "seed": 0,
+  "steps": 1200,
+  "diverged": false,
+  "val_loss": 3.7849910785233565,
+  "test_loss": 3.690669751582924,
+  "val_ppl": 44.035277697296,
+  "test_ppl": 40.071676040331845
+}

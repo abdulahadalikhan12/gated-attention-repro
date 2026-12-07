@@ -1,0 +1,10 @@
+{
+  "name": "g5_dense_elementwise_s0",
+  "seed": 0,
+  "steps": 1200,
+  "diverged": false,
+  "val_loss": 3.7710767132895335,
+  "test_loss": 3.6822649782697674,
+  "val_ppl": 43.426797882692654,
+  "test_ppl": 39.73629406595415
+}
