@@ -14,11 +14,12 @@ src/model.py     Qwen3-style decoder (RMSNorm, RoPE, SwiGLU, QK-norm) + all gate
 src/train.py     training loop: fixed seeds, deterministic batches, JSONL metrics, checkpoint/resume
 src/config.py    YAML configs with `base:` inheritance and `--set key=value` overrides
 src/analyze.py   attention-sink share, max activations, gate statistics, length extrapolation, samples
+src/demo.py      live inference demo: tokens, next-token probabilities, perplexity, gate scores, generation
 src/plots.py     every figure in figures/ and figures/summary.json
 scripts/run_queue.py   resumable experiment queue with N parallel workers and a time budget
 configs/base.yaml      shared cloud settings;  configs/exp/*.yaml  one file per variant
 configs/light/*.yaml   laptop settings (see below)
-queues/all.yaml        the 25 cloud runs;  queues/light.yaml  the 3 laptop runs
+queues/all.yaml        the 29 cloud runs;  queues/light.yaml  the 3 laptop runs
 runs/<name>_s<seed>/   config.json, metrics.jsonl (every step), final.json, analysis.json
 ```
 
@@ -35,7 +36,7 @@ python -m src.analyze --runs runs
 python -m src.plots --runs runs --out figures
 ```
 
-Each run takes about 45 minutes with 2 threads. The whole queue takes about 10 hours of machine time. `run_queue.py` stops cleanly when its time budget runs out, with every worker saving a checkpoint, so you can run the same command again to continue. Finished runs are skipped, and interrupted runs resume from `ckpt.pt`. Checkpoints are written atomically every 2 minutes. Resuming gives the same result as an uninterrupted run, because the batch for each step depends only on `(seed, step)`.
+Each run takes about 45 minutes with 2 threads. The queue has 29 runs and takes about 11 hours of machine time. `run_queue.py` stops cleanly when its time budget runs out, with every worker saving a checkpoint, so you can run the same command again to continue. Finished runs are skipped, and interrupted runs resume from `ckpt.pt`. Checkpoints are written atomically every 2 minutes. Resuming gives the same result as an uninterrupted run, because the batch for each step depends only on `(seed, step)`.
 
 To run a single experiment:
 
@@ -64,6 +65,17 @@ python -m src.plots --runs runs_light --out figures_light
 If PowerShell blocks `Activate.ps1`, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once. If you have fewer cores, set `--threads` to match. You can stop the queue with Ctrl+C and rerun the same command to resume from the last checkpoint.
 
 The light models are much weaker than the cloud models, but the G1 effect still shows. On our run (seed 0), validation PPL was 96.8 for the baseline, 85.6 with the G1 elementwise gate and 87.0 with the G1 headwise gate. Expect similar but not identical numbers on Windows, because CPU kernels differ slightly. Those logs are in `runs_light/`, and the curves are in `figures_light/training_curves.png`.
+
+## Live inference demo
+
+Model weights are not committed, so train first (the light runs above take a few minutes each). Then run any number of finished models side by side on new text:
+
+```bash
+python -m src.demo --runs runs_light/light_baseline_s0 runs_light/light_g1_elementwise_s0 --text "The new bridge across the river was opened in 1931 by"
+python -m src.demo --runs runs_light/light_g1_elementwise_s0      # interactive: type text, empty line quits
+```
+
+For each model it prints the BPE tokens and ids, the probability of every actual next token with the input's loss and perplexity, the top-5 next-token predictions, the mean gate score per layer (gated models) and a sampled continuation with a fixed seed.
 
 ## Gate variants implemented (`model:` keys)
 
